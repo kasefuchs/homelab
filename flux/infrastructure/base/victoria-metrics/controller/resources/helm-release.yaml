@@ -19,13 +19,19 @@ spec:
   values:
     grafana:
       enabled: false
+      plugins:
+        - victoriametrics-logs-datasource
+        - victoriametrics-metrics-datasource
       forceDeployDatasource: true
     vmsingle:
+      spec:
+        extraArgs:
+          loggerFormat: json
+          maxLabelsPerTimeseries: "100"
+    vmalert:
       spec: &json-logs
         extraArgs:
           loggerFormat: json
-    vmalert:
-      spec: *json-logs
     vmagent:
       spec: *json-logs
     vlsingle:
