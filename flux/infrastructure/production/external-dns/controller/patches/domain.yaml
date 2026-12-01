@@ -7,3 +7,5 @@ spec:
     domainFilters:
       - kasefuchs.net
       - floof.fans
+    excludeDomains:
+      - edge.kasefuchs.net
