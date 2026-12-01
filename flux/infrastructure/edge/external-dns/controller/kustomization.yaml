@@ -4,4 +4,6 @@ resources:
   - ../../../base/external-dns/controller
   - resources/secret.yaml
 patches:
+  - path: patches/owner.yaml
+  - path: patches/domain.yaml
   - path: patches/cloudflare.yaml

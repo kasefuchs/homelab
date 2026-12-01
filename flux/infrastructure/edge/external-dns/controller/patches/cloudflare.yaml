@@ -4,9 +4,6 @@ metadata:
   name: external-dns
 spec:
   values:
-    domainFilters:
-      - edge.kasefuchs.net
-    txtOwnerId: edge
     provider:
       name: cloudflare
     env:
