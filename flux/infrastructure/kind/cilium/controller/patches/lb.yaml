@@ -4,7 +4,5 @@ metadata:
   name: cilium
 spec:
   values:
-    nodeIPAM:
-      enabled: true
     l2announcements:
       enabled: true

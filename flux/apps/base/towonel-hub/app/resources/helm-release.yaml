@@ -17,6 +17,9 @@ spec:
     kind: OCIRepository
     name: towonel-node
   values:
+    global:
+      alwaysAppendIdentifierToResourceName: true
+      fullnameOverride: towonel-hub
     edge:
       enabled: false
     route:

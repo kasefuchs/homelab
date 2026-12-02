@@ -68,5 +68,7 @@ spec:
         enabled: true
     defaultLBServiceIPAM: none
     kubeProxyReplacement: true
+    nodeIPAM:
+      enabled: true
     ipv6:
       enabled: true

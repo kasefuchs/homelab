@@ -1,0 +1,84 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: towonel-edge
+spec:
+  interval: 1h
+  releaseName: towonel-edge
+  install:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 2m
+  upgrade:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 2m
+  chartRef:
+    kind: OCIRepository
+    name: towonel-node
+  values:
+    global:
+      alwaysAppendIdentifierToResourceName: true
+      fullnameOverride: towonel-edge
+    hub:
+      enabled: false
+    edge:
+      enabled: true
+    controllers:
+      main:
+        containers:
+          main:
+            env:
+              TOWONEL_EDGE_HUB_LINK_ADDR: towonel-hub-main.towonel-hub.svc.cluster.local:51444
+              TOWONEL_EDGE_ADVERTISED_ADDRESSES:
+                valueFrom:
+                  fieldRef:
+                    fieldPath: status.hostIP
+            envFrom:
+              - secretRef:
+                  name: towonel-edge-secret
+    service:
+      iroh:
+        type: LoadBalancer
+        loadBalancerClass: io.cilium/node
+        externalTrafficPolicy: Local
+        ports:
+          iroh:
+            port: 51820
+            targetPort: 51820
+            protocol: UDP
+    route:
+      edge:
+        kind: TLSRoute
+        parentRefs:
+          - group: gateway.networking.k8s.io
+            kind: ListenerSet
+            name: external
+            namespace: gateway-system
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: edge
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: DaemonSet
+              name: towonel-edge-main
+            patch: |-
+              - op: replace
+                path: /spec/template/spec/hostNetwork
+                value: false
+              - op: replace
+                path: /spec/template/spec/dnsPolicy
+                value: ClusterFirst
+              - op: add
+                path: /spec/template/spec/containers/0/securityContext/allowPrivilegeEscalation
+                value: false
+          - target:
+              kind: TLSRoute
+              name: towonel-edge
+            patch: |-
+              - op: replace
+                path: /apiVersion
+                value: gateway.networking.k8s.io/v1alpha2
