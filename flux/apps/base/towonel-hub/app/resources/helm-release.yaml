@@ -22,6 +22,9 @@ spec:
       fullnameOverride: towonel-hub
     edge:
       enabled: false
+    serviceMonitor:
+      main:
+        enabled: true
     route:
       main:
         enabled: true

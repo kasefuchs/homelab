@@ -3,6 +3,8 @@ kind: Kustomization
 resources:
   - ../../../base/gateway-api/config
   - resources/certificate.yaml
+  - resources/service.yaml
+  - resources/client-traffic-policy.yaml
 patches:
   - path: patches/envoy-proxy.yaml
   - path: patches/listener-set.yaml

@@ -24,6 +24,9 @@ spec:
       enabled: false
     edge:
       enabled: true
+    serviceMonitor:
+      main:
+        enabled: true
     controllers:
       main:
         containers:

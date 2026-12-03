@@ -1,0 +1,23 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: towonel-proxy
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: external
+      sectionName: https-kasefuchs-net-apex-towonel
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: external
+      sectionName: https-kasefuchs-net-wildcard-towonel
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: external
+      sectionName: https-floof-fans-apex-towonel
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: external
+      sectionName: https-floof-fans-wildcard-towonel
+  proxyProtocol: {}

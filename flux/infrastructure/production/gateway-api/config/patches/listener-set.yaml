@@ -41,6 +41,30 @@ spec:
       protocol: HTTPS
       allowedRoutes: *allowed-external-routes
       tls: *floof-fans-tls
+    - name: https-kasefuchs-net-apex-towonel
+      hostname: kasefuchs.net
+      port: 8443
+      protocol: HTTPS
+      allowedRoutes: *allowed-external-routes
+      tls: *kasefuchs-net-tls
+    - name: https-kasefuchs-net-wildcard-towonel
+      hostname: "*.kasefuchs.net"
+      port: 8443
+      protocol: HTTPS
+      allowedRoutes: *allowed-external-routes
+      tls: *kasefuchs-net-tls
+    - name: https-floof-fans-apex-towonel
+      hostname: floof.fans
+      port: 8443
+      protocol: HTTPS
+      allowedRoutes: *allowed-external-routes
+      tls: *floof-fans-tls
+    - name: https-floof-fans-wildcard-towonel
+      hostname: "*.floof.fans"
+      port: 8443
+      protocol: HTTPS
+      allowedRoutes: *allowed-external-routes
+      tls: *floof-fans-tls
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: ListenerSet

@@ -1,0 +1,28 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: towonel-agent
+spec:
+  interval: 1h
+  releaseName: towonel-agent
+  install:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 2m
+  upgrade:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 2m
+  chartRef:
+    kind: OCIRepository
+    name: towonel-agent
+  values:
+    global:
+      alwaysAppendIdentifierToResourceName: true
+      fullnameOverride: towonel-agent
+    agent:
+      inviteTokenSecret:
+        name: towonel-agent-secret
+    serviceMonitor:
+      main:
+        enabled: true
