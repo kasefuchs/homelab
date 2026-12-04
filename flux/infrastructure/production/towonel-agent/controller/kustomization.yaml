@@ -3,3 +3,5 @@ kind: Kustomization
 resources:
   - ../../../base/towonel-agent/controller
   - resources/secret.yaml
+patches:
+  - path: patches/services.yaml

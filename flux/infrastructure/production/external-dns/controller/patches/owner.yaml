@@ -4,4 +4,4 @@ metadata:
   name: external-dns
 spec:
   values:
-    txtOwnerId: production-k3s
+    txtOwnerId: production-talos
