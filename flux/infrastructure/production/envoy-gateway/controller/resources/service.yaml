@@ -2,6 +2,10 @@ apiVersion: v1
 kind: Service
 metadata:
   name: envoy-external-towonel
+  labels:
+    app.kubernetes.io/name: envoy
+    app.kubernetes.io/component: proxy
+    app.kubernetes.io/managed-by: envoy-gateway
 spec:
   type: ClusterIP
   selector:

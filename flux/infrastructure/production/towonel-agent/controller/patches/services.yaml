@@ -7,7 +7,7 @@ spec:
     agent:
       services:
         - hostname: kasefuchs.net
-          origin: &origin envoy-external-towonel.gateway-system.svc.cluster.local:8443
+          origin: &origin envoy-external-towonel.envoy-gateway-system.svc.cluster.local:8443
           proxy_protocol: v2
         - hostname: "*.kasefuchs.net"
           origin: *origin
