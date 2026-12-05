@@ -5,5 +5,4 @@ resources:
   - resources/certificate.yaml
   - resources/client-traffic-policy.yaml
 patches:
-  - path: patches/envoy-proxy.yaml
   - path: patches/listener-set.yaml
