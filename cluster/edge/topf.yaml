@@ -1,5 +1,4 @@
 clusterName: edge
-# Single public IP, so the endpoint points directly at the node.
 clusterEndpoint: https://95.85.240.73:6443
 # renovate: datasource=github-releases depName=siderolabs/talos
 talosVersion: v1.14.5
@@ -34,8 +33,9 @@ nodes:
         - 2a12:bec4:1280:341::2/64
       systemDisk:
         encrypt: false
-        diskSelector:
-          match: disk.dev_path == "/dev/vda"
+        provisioning:
+          diskSelector:
+            match: disk.dev_path == "/dev/vda"
       userVolumes:
         - name: openebs
           type: directory

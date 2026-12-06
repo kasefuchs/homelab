@@ -3,6 +3,3 @@ kind: KubeNodeConfig
 labels:
   node.kubernetes.io/exclude-from-external-load-balancers:
     $patch: delete
-taints:
-  node-role.kubernetes.io/control-plane:
-    $patch: delete

@@ -7,6 +7,7 @@ kubernetesVersion: v1.37.2
 data:
   routes:
     - gateway: &gateway 192.168.20.1
+  vipAddress: 192.168.20.10
   ntpServers:
     - *gateway
   dnsServers:
