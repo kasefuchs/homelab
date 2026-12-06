@@ -45,7 +45,10 @@ spec:
     rawfile-localpv:
       enabled: true
       node:
-        dataDirPath: /var/mnt/openebs/rawfile-localpv
+        storagePools:
+          default:
+            path: /var/mnt/openebs/rawfile/default-pool/
+        metadataDirPath: /var/mnt/openebs/rawfile/meta
       controller:
         tolerations: []
       capabilities:
