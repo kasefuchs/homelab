@@ -32,6 +32,18 @@ nodes:
             match: disk.dev_path == "/dev/nvme0n1"
       userVolumes:
         - name: openebs
+          type: partition
+          provisioning:
+            maxSize: 100GiB
+            diskSelector:
+              match: disk.dev_path == "/dev/sda"
+        - name: garage-data
+          type: partition
+          provisioning:
+            maxSize: 100GiB
+            diskSelector:
+              match: disk.dev_path == "/dev/sda"
+        - name: garage-meta
           type: directory
       kernelModules:
         - amdgpu

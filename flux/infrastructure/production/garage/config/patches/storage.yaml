@@ -8,14 +8,14 @@ spec:
   storage:
     replicas: 0
     nodeLocalPools:
-      - name: ssd-250gi
-        capacity: 250Gi
+      - name: rubicon
+        capacity: 100Gi
         data:
-          hostPath: /var/lib/garage/data
+          hostPath: /var/mnt/garage-data
           hostPathType: Directory
         metadata:
-          hostPath: /var/lib/garage/meta
+          hostPath: /var/mnt/garage-meta
           hostPathType: Directory
         selector:
           matchLabels:
-            garage.rajsingh.info/node-local-pool: ssd-250gi
+            kubernetes.io/hostname: rubicon
