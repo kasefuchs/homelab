@@ -1,4 +1,4 @@
-{{- if .Node.Data.encryptDisk }}
+{{- if index .Node.Data.systemDisk "encrypt" }}
 apiVersion: v1alpha1
 kind: VolumeConfig
 name: STATE

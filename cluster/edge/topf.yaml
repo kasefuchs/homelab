@@ -32,8 +32,11 @@ nodes:
       addresses:
         - 95.85.240.73/32
         - 2a12:bec4:1280:341::2/64
-      installDisk: /dev/vda
-      encryptDisk: false
+      systemDisk:
+        encrypt: false
+        diskSelector:
+          match: disk.dev_path == "/dev/vda"
       userVolumes:
-        - openebs
+        - name: openebs
+          type: directory
       kernelModules: []

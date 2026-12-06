@@ -24,10 +24,14 @@ nodes:
     data:
       addresses:
         - 192.168.20.16/24
-      installDisk: /dev/nvme0n1
-      encryptDisk: true
+      systemDisk:
+        encrypt: true
+        provisioning:
+          diskSelector:
+            match: disk.dev_path == "/dev/nvme0n1"
       userVolumes:
-        - openebs
+        - name: openebs
+          type: directory
       kernelModules:
         - amdgpu
         - kvm_amd
