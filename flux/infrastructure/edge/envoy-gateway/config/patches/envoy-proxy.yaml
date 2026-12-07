@@ -18,3 +18,5 @@ spec:
       envoyService:
         loadBalancerClass: io.cilium/node
         externalTrafficPolicy: Cluster
+        annotations:
+          external-dns.kubernetes.io/hostname: edge.kasefuchs.net

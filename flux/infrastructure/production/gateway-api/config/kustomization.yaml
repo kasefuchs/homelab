@@ -5,4 +5,5 @@ resources:
   - resources/certificate.yaml
   - resources/client-traffic-policy.yaml
 patches:
+  - path: patches/gateway.yaml
   - path: patches/listener-set.yaml
