@@ -6,7 +6,7 @@ spec:
   interval: 1h
   url: oci://git.ow-ops.eu/towonel/charts/towonel-node
   ref:
-    tag: "1.15.1"
+    tag: "1.16.0"
   layerSelector:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
