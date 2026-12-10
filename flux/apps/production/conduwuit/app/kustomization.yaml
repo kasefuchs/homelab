@@ -9,4 +9,3 @@ patches:
   - path: patches/config.yaml
   - path: patches/route.yaml
   - path: patches/oidc.yaml
-  - path: patches/placement.yaml

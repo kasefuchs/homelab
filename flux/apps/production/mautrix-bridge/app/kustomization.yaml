@@ -8,4 +8,3 @@ components:
 patches:
   - path: patches/route.yaml
   - path: patches/config.yaml
-  - path: patches/placement.yaml

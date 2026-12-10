@@ -6,4 +6,3 @@ resources:
 patches:
   - path: patches/config.yaml
   - path: patches/route.yaml
-  - path: patches/placement.yaml

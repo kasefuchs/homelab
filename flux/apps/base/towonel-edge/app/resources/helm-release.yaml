@@ -27,6 +27,8 @@ spec:
     serviceMonitor:
       main:
         enabled: true
+        service:
+          identifier: main
     controllers:
       main:
         containers:
