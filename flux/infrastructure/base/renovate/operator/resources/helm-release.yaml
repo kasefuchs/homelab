@@ -23,6 +23,11 @@ spec:
         mode: valkey
     policy:
       enabled: true
+      allowedImages:
+        - renovate/renovate
+        - docker.io/renovate/renovate
+        - ghcr.io/renovatebot/renovate
+        - ghcr.io/kasefuchs/containers/renovate
     metrics:
       enabled: true
       serviceMonitor:
