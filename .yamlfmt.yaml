@@ -1,5 +1,3 @@
-exclude:
-  - ansible/**/vault.yml
 match_type: doublestar
 formatter:
   force_array_style: block

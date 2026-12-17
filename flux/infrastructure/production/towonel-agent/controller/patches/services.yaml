@@ -18,3 +18,18 @@ spec:
         - hostname: "*.floof.fans"
           origin: *origin
           proxy_protocol: v2
+        - hostname: s3.garage.kasefuchs.net
+          origin: *origin
+          proxy_protocol: v2
+        - hostname: "*.s3.garage.kasefuchs.net"
+          origin: *origin
+          proxy_protocol: v2
+        - hostname: "*.web.garage.kasefuchs.net"
+          origin: *origin
+          proxy_protocol: v2
+        - hostname: "*.hook.kasefuchs.net"
+          origin: *origin
+          proxy_protocol: v2
+        - hostname: "*.mautrix.floof.fans"
+          origin: *origin
+          proxy_protocol: v2
