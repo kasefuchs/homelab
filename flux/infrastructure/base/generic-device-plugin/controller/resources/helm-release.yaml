@@ -1,0 +1,27 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: generic-device-plugin
+spec:
+  interval: 1h
+  releaseName: generic-device-plugin
+  install:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 2m
+  upgrade:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 2m
+  chartRef:
+    kind: OCIRepository
+    name: generic-device-plugin
+  values:
+    image:
+      tag: "0.3.0"
+    devices:
+      - name: tun
+        groups:
+          - paths:
+              - path: /dev/net/tun
+                mountPath: /dev/net/tun
