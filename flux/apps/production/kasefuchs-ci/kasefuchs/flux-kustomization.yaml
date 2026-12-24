@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: kasefuchs-ci
+spec:
+  path: flux/apps/production/kasefuchs-ci/kasefuchs/config
+  dependsOn:
+    - name: kasefuchs-ci-namespace
+    - name: tekton-operator-app
+  wait: true
+  prune: true
+  timeout: 5m
+  interval: 1h
+  retryInterval: 2m
+  targetNamespace: &namespace kasefuchs-ci
+  sourceRef:
+    kind: OCIRepository
+    name: flux-system
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  postBuild:
+    substitute:
+      NAME: kasefuchs-ci
+      NAMESPACE: *namespace
+    substituteFrom:
+      - kind: ConfigMap
+        name: cluster-vars

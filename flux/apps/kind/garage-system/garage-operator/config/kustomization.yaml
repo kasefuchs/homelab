@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../../base/garage-system/garage-operator/config
+  - resources/secret.yaml
+patches:
+  - path: patches/storage.yaml

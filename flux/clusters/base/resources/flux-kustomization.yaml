@@ -2,26 +2,10 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: infrastructure
-spec:
-  interval: 10m
-  wait: true
-  prune: true
-  suspend: true
-  timeout: 20m
-  targetNamespace: flux-system
-  sourceRef:
-    kind: OCIRepository
-    name: flux-system
----
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps
 spec:
   interval: 10m
-  wait: true
+  wait: false
   prune: true
   suspend: true
   timeout: 20m
@@ -29,23 +13,3 @@ spec:
   sourceRef:
     kind: OCIRepository
     name: flux-system
-  dependsOn:
-    - name: infrastructure
----
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: pipelines
-spec:
-  interval: 10m
-  wait: true
-  prune: true
-  suspend: true
-  timeout: 20m
-  targetNamespace: flux-system
-  sourceRef:
-    kind: OCIRepository
-    name: flux-system
-  dependsOn:
-    - name: infrastructure

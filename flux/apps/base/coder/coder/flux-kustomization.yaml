@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: coder-app
+spec:
+  path: flux/apps/base/coder/coder/app
+  dependsOn:
+    - name: coder-namespace
+    - name: gateway-api-config
+    - name: envoy-gateway-app
+    - name: cloudnative-pg-app
+  wait: false
+  prune: true
+  timeout: 5m
+  interval: 1h
+  retryInterval: 2m
+  targetNamespace: &namespace coder
+  sourceRef:
+    kind: OCIRepository
+    name: flux-system
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  postBuild:
+    substitute:
+      NAME: coder
+      NAMESPACE: *namespace
+    substituteFrom:
+      - kind: ConfigMap
+        name: cluster-vars

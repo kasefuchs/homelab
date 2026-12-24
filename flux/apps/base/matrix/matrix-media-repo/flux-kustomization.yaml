@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: matrix-media-repo-app
+spec:
+  path: flux/apps/base/matrix/matrix-media-repo/app
+  dependsOn:
+    - name: matrix-namespace
+    - name: gateway-api-config
+    - name: envoy-gateway-app
+    - name: cloudnative-pg-app
+    - name: garage-config
+    - name: dragonfly-app
+    - name: prometheus-operator-crd
+  wait: false
+  prune: true
+  timeout: 5m
+  interval: 1h
+  retryInterval: 2m
+  targetNamespace: &namespace matrix
+  sourceRef:
+    kind: OCIRepository
+    name: flux-system
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  postBuild:
+    substitute:
+      NAME: matrix-media-repo
+      NAMESPACE: *namespace
+    substituteFrom:
+      - kind: ConfigMap
+        name: cluster-vars

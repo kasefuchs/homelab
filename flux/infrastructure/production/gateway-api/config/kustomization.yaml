@@ -1,9 +1,0 @@
-apiVersion: kustomize.config.k8s.io/v1beta1
-kind: Kustomization
-resources:
-  - ../../../base/gateway-api/config
-  - resources/certificate.yaml
-  - resources/client-traffic-policy.yaml
-patches:
-  - path: patches/gateway.yaml
-  - path: patches/listener-set.yaml

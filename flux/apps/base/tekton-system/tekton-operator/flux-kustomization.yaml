@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: tekton-operator-app
+spec:
+  path: flux/apps/base/tekton-system/tekton-operator/app
+  dependsOn:
+    - name: tekton-system-namespace
+  wait: true
+  prune: true
+  timeout: 10m
+  interval: 1h
+  retryInterval: 2m
+  targetNamespace: &namespace tekton-system
+  sourceRef:
+    kind: OCIRepository
+    name: flux-system
+  postBuild:
+    substitute:
+      NAME: victoria-metrics
+      NAMESPACE: *namespace
+    substituteFrom:
+      - kind: ConfigMap
+        name: cluster-vars
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: tekton-config
+spec:
+  path: flux/apps/base/tekton-system/tekton-operator/config
+  wait: true
+  prune: true
+  timeout: 10m
+  interval: 1h
+  retryInterval: 2m
+  targetNamespace: &namespace tekton-system
+  sourceRef:
+    kind: OCIRepository
+    name: flux-system
+  dependsOn:
+    - name: tekton-system-namespace
+    - name: tekton-operator-app
+    - name: gateway-api-config
+    - name: envoy-gateway-app
+  postBuild:
+    substitute:
+      NAME: victoria-metrics
+      NAMESPACE: *namespace
+    substituteFrom:
+      - kind: ConfigMap
+        name: cluster-vars
