@@ -4,6 +4,7 @@ resources:
   - ../../../../base/kopiur-system/kopiur/config
   - resources/secret.yaml
 patches:
+  - path: patches/secret.yaml
   - path: patches/backend.yaml
   - path: patches/schedule.yaml
     target:
