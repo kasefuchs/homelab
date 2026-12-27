@@ -14,4 +14,4 @@ addresses:
 {{- range .Node.Data.addresses }}
   - address: "{{ . }}"
 {{- end }}
-routes: {{ .Data.routes | toRawJson }}
+routes: {{ .Data.routes | toRawJSON }}

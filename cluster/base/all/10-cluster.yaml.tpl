@@ -4,9 +4,9 @@ machine:
 {{- range .Node.Data.addresses }}
     - "{{ splitList "/" . | first }}"
 {{- end }}
-    - "{{ (urlParse .ClusterEndpoint).hostname }}"
+    - '{{ .ClusterEndpoint.Host | splitList ":" | first }}'
 ---
 apiVersion: v1alpha1
 kind: KubeNetworkConfig
-podSubnets: {{ .Data.podCidrs | toRawJson }}
-serviceSubnets: {{ .Data.serviceCidrs | toRawJson }}
+podSubnets: {{ .Data.podCidrs | toRawJSON }}
+serviceSubnets: {{ .Data.serviceCidrs | toRawJSON }}

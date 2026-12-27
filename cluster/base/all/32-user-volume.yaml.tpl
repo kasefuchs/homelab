@@ -5,7 +5,7 @@ kind: UserVolumeConfig
 name: {{ .name }}
 volumeType: {{ .type }}
 {{- if ne .type "directory" }}
-provisioning: {{ .provisioning | toRawJson }}
+provisioning: {{ .provisioning | toRawJSON }}
 {{- end }}
 {{- if index . "encrypt" }}
 encryption:

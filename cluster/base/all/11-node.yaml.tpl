@@ -1,4 +1,4 @@
 apiVersion: v1alpha1
 kind: KubeNodeConfig
 nodeIP:
-  validSubnets: {{ .Node.Data.addresses | toRawJson }}
+  validSubnets: {{ .Node.Data.addresses | toRawJSON }}

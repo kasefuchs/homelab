@@ -7,4 +7,4 @@ certExtraSANs:
 {{- range .Node.Data.addresses }}
   - "{{ splitList "/" . | first }}"
 {{- end }}
-  - "{{ (urlParse .ClusterEndpoint).hostname }}"
+  - '{{ .ClusterEndpoint.Host | splitList ":" | first }}'
