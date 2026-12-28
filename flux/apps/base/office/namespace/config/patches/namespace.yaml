@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${NAMESPACE}
+  labels:
+    gateway.networking.k8s.io/route-access-external: "true"
+    garage.rajsingh.info/cluster-access: "true"
+    kopiur.home-operations.com/repository-access: "true"
