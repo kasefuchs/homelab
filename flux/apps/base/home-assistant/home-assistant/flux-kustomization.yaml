@@ -8,7 +8,6 @@ spec:
   dependsOn:
     - name: home-assistant-namespace
     - name: gateway-api-config
-    - name: envoy-gateway-app
   wait: false
   prune: true
   timeout: 5m

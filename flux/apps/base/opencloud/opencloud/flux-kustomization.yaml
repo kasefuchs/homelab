@@ -8,9 +8,7 @@ spec:
   dependsOn:
     - name: opencloud-namespace
     - name: gateway-api-config
-    - name: envoy-gateway-app
     - name: garage-config
-    - name: pocket-id-operator-app
   wait: false
   prune: true
   timeout: 5m

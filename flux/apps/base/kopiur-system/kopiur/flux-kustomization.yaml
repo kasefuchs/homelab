@@ -46,7 +46,6 @@ spec:
     kind: OCIRepository
     name: flux-system
   dependsOn:
-    - name: kopiur-system-namespace
     - name: kopiur-app
   decryption:
     provider: sops

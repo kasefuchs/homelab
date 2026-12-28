@@ -10,3 +10,17 @@ patches:
         name: grafana-app
       spec:
         path: flux/apps/kind/monitoring/grafana/app
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: grafana-app
+    patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: pocket-id-config
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: trust-manager-config

@@ -8,7 +8,6 @@ spec:
   dependsOn:
     - name: iceshrimp-namespace
     - name: gateway-api-config
-    - name: envoy-gateway-app
     - name: cloudnative-pg-app
     - name: garage-config
   wait: false

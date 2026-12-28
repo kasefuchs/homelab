@@ -8,8 +8,6 @@ spec:
   dependsOn:
     - name: monitoring-namespace
     - name: gateway-api-config
-    - name: envoy-gateway-app
-    - name: pocket-id-operator-app
   wait: true
   prune: true
   timeout: 10m

@@ -8,6 +8,7 @@ spec:
   dependsOn:
     - name: kasefuchs-ci-namespace
     - name: tekton-operator-app
+    - name: renovate-operator-app
   wait: true
   prune: true
   timeout: 5m

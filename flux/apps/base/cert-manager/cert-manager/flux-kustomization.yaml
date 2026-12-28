@@ -45,7 +45,6 @@ spec:
     kind: OCIRepository
     name: flux-system
   dependsOn:
-    - name: cert-manager-namespace
     - name: cert-manager-app
   decryption:
     provider: sops

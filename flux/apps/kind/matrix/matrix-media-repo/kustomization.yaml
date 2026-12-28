@@ -10,3 +10,13 @@ patches:
         name: matrix-media-repo-app
       spec:
         path: flux/apps/kind/matrix/matrix-media-repo/app
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: matrix-media-repo-app
+    patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: conduwuit-app

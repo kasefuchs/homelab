@@ -64,8 +64,6 @@ spec:
     kind: OCIRepository
     name: flux-system
   dependsOn:
-    - name: envoy-gateway-system-namespace
-    - name: envoy-gateway-crd
     - name: envoy-gateway-app
   decryption:
     provider: sops

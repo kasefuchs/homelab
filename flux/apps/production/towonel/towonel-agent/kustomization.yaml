@@ -10,3 +10,13 @@ patches:
         name: towonel-agent-app
       spec:
         path: flux/apps/production/towonel/towonel-agent/app
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: towonel-agent-app
+    patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: gateway-api-config

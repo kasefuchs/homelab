@@ -8,7 +8,6 @@ spec:
   dependsOn:
     - name: towonel-namespace
     - name: gateway-api-config
-    - name: envoy-gateway-app
     - name: towonel-hub-app
     - name: prometheus-operator-crd
   wait: false

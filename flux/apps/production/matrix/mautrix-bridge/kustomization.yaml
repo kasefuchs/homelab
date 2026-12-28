@@ -10,3 +10,13 @@ patches:
         name: mautrix-bridge-app
       spec:
         path: flux/apps/production/matrix/mautrix-bridge/app
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: mautrix-bridge-app
+    patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: conduwuit-app

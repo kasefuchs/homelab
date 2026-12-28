@@ -10,3 +10,17 @@ patches:
         name: wakapi-app
       spec:
         path: flux/apps/kind/wakapi/wakapi/app
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: wakapi-app
+    patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: pocket-id-config
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: trust-manager-config

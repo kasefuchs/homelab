@@ -33,9 +33,7 @@ spec:
     name: flux-system
   dependsOn:
     - name: gateway-system-namespace
-    - name: gateway-api-crd
     - name: envoy-gateway-config
-    - name: cert-manager-app
     - name: cert-manager-config
   decryption:
     provider: sops

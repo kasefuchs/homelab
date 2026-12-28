@@ -8,10 +8,8 @@ spec:
   dependsOn:
     - name: wakapi-namespace
     - name: gateway-api-config
-    - name: envoy-gateway-app
     - name: cloudnative-pg-app
     - name: garage-config
-    - name: pocket-id-operator-app
   wait: false
   prune: true
   timeout: 5m

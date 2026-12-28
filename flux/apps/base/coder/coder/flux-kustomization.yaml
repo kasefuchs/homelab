@@ -8,7 +8,6 @@ spec:
   dependsOn:
     - name: coder-namespace
     - name: gateway-api-config
-    - name: envoy-gateway-app
     - name: cloudnative-pg-app
   wait: false
   prune: true

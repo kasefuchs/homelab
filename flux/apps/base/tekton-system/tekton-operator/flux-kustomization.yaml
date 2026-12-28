@@ -41,10 +41,8 @@ spec:
     kind: OCIRepository
     name: flux-system
   dependsOn:
-    - name: tekton-system-namespace
     - name: tekton-operator-app
     - name: gateway-api-config
-    - name: envoy-gateway-app
   postBuild:
     substitute:
       NAME: victoria-metrics

@@ -16,7 +16,6 @@ spec:
     name: flux-system
   dependsOn:
     - name: longhorn-system-namespace
-    - name: csi-snapshot-crd
   decryption:
     provider: sops
     secretRef:
@@ -46,8 +45,8 @@ spec:
     kind: OCIRepository
     name: flux-system
   dependsOn:
-    - name: longhorn-system-namespace
     - name: longhorn-app
+    - name: csi-snapshot-crd
   decryption:
     provider: sops
     secretRef:

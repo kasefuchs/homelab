@@ -10,3 +10,13 @@ patches:
         name: paperless-app
       spec:
         path: flux/apps/production/paperless/paperless/app
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: paperless-app
+    patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: kopiur-config

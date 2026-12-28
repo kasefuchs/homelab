@@ -10,3 +10,13 @@ patches:
         name: conduwuit-app
       spec:
         path: flux/apps/kind/matrix/conduwuit/app
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: conduwuit-app
+    patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: trust-manager-config

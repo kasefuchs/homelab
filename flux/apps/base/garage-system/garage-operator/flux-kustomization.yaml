@@ -46,10 +46,8 @@ spec:
     kind: OCIRepository
     name: flux-system
   dependsOn:
-    - name: garage-system-namespace
     - name: garage-operator-app
     - name: gateway-api-config
-    - name: envoy-gateway-app
   decryption:
     provider: sops
     secretRef:

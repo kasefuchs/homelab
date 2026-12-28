@@ -13,7 +13,7 @@ spec:
   timeout: 10m
   interval: 1h
   retryInterval: 2m
-  targetNamespace: &namespace pocket-id-operator-system
+  targetNamespace: &namespace pocket-id-system
   sourceRef:
     kind: OCIRepository
     name: flux-system
@@ -46,12 +46,10 @@ spec:
     kind: OCIRepository
     name: flux-system
   dependsOn:
-    - name: pocket-id-system-namespace
     - name: pocket-id-operator-app
     - name: cloudnative-pg-app
     - name: garage-config
     - name: gateway-api-config
-    - name: envoy-gateway-app
   decryption:
     provider: sops
     secretRef:
