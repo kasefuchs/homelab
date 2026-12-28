@@ -1,0 +1,36 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: longhorn
+spec:
+  interval: 1h
+  releaseName: longhorn
+  install:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 2m
+  upgrade:
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 2m
+  chartRef:
+    kind: OCIRepository
+    name: longhorn
+  values:
+    persistence:
+      defaultClassReplicaCount: 1
+      volumeBindingMode: WaitForFirstConsumer
+    defaultSettings:
+      defaultDataPath: /var/mnt/longhorn
+      defaultReplicaCount: 1
+    preUpgradeChecker:
+      jobEnabled: false
+    csi:
+      attacherReplicaCount: 1
+      provisionerReplicaCount: 1
+      resizerReplicaCount: 1
+      snapshotterReplicaCount: 1
+    longhornGlobalManager:
+      replicas: 1
+    longhornUI:
+      replicas: 1

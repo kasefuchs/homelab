@@ -37,6 +37,6 @@ nodes:
           diskSelector:
             match: disk.dev_path == "/dev/vda"
       userVolumes:
-        - name: openebs
+        - name: longhorn
           type: directory
       kernelModules: []

@@ -31,7 +31,7 @@ nodes:
           diskSelector:
             match: disk.dev_path == "/dev/nvme0n1"
       userVolumes:
-        - name: openebs
+        - name: longhorn
           type: partition
           provisioning:
             maxSize: 100GiB

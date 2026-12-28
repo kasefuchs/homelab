@@ -2,20 +2,20 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: openebs-app
+  name: longhorn-app
 spec:
-  path: flux/apps/base/openebs-system/openebs/app
+  path: flux/apps/base/longhorn-system/longhorn/app
   wait: true
   prune: true
   timeout: 10m
   interval: 1h
   retryInterval: 2m
-  targetNamespace: &namespace openebs-system
+  targetNamespace: &namespace longhorn-system
   sourceRef:
     kind: OCIRepository
     name: flux-system
   dependsOn:
-    - name: openebs-system-namespace
+    - name: longhorn-system-namespace
     - name: csi-snapshot-crd
   decryption:
     provider: sops
@@ -23,7 +23,7 @@ spec:
       name: sops-age
   postBuild:
     substitute:
-      NAME: openebs
+      NAME: longhorn
       NAMESPACE: *namespace
     substituteFrom:
       - kind: ConfigMap
@@ -33,28 +33,28 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: openebs-config
+  name: longhorn-config
 spec:
-  path: flux/apps/base/openebs-system/openebs/config
+  path: flux/apps/base/longhorn-system/longhorn/config
   wait: true
   prune: true
   timeout: 10m
   interval: 1h
   retryInterval: 2m
-  targetNamespace: &namespace openebs-system
+  targetNamespace: &namespace longhorn-system
   sourceRef:
     kind: OCIRepository
     name: flux-system
   dependsOn:
-    - name: openebs-system-namespace
-    - name: openebs-app
+    - name: longhorn-system-namespace
+    - name: longhorn-app
   decryption:
     provider: sops
     secretRef:
       name: sops-age
   postBuild:
     substitute:
-      NAME: openebs
+      NAME: longhorn
       NAMESPACE: *namespace
     substituteFrom:
       - kind: ConfigMap
