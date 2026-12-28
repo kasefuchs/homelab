@@ -16,6 +16,7 @@ spec:
     name: flux-system
   dependsOn:
     - name: longhorn-system-namespace
+    - name: gateway-api-config
   decryption:
     provider: sops
     secretRef:

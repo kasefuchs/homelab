@@ -34,3 +34,12 @@ spec:
       replicas: 1
     longhornUI:
       replicas: 1
+    httproute:
+      enabled: true
+      hostnames:
+        - longhorn.${CLUSTER_DOMAIN}
+      parentRefs:
+        - group: gateway.networking.k8s.io
+          kind: ListenerSet
+          name: internal
+          namespace: gateway-system
