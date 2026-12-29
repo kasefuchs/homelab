@@ -36,7 +36,13 @@ nodes:
         provisioning:
           diskSelector:
             match: disk.dev_path == "/dev/vda"
+      rawVolumes: []
       userVolumes:
-        - name: longhorn
+        - name: miroir
           type: directory
-      kernelModules: []
+      kernelModules:
+        - name: drbd
+          parameters:
+            - usermode_helper=disabled
+        - name: drbd_transport_tcp
+        - name: btrfs

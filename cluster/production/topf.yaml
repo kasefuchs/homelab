@@ -31,12 +31,6 @@ nodes:
           diskSelector:
             match: disk.dev_path == "/dev/nvme0n1"
       userVolumes:
-        - name: longhorn
-          type: partition
-          provisioning:
-            maxSize: 100GiB
-            diskSelector:
-              match: disk.dev_path == "/dev/sda"
         - name: garage-data
           type: partition
           provisioning:
@@ -45,6 +39,17 @@ nodes:
               match: disk.dev_path == "/dev/sda"
         - name: garage-meta
           type: directory
+      rawVolumes:
+        - name: miroir
+          provisioning:
+            maxSize: 100GiB
+            diskSelector:
+              match: disk.dev_path == "/dev/sda"
       kernelModules:
-        - amdgpu
-        - kvm_amd
+        - name: drbd
+          parameters:
+            - usermode_helper=disabled
+        - name: drbd_transport_tcp
+        - name: btrfs
+        - name: amdgpu
+        - name: kvm_amd

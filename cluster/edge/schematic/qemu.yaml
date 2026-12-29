@@ -1,6 +1,7 @@
 customization:
   systemExtensions:
     officialExtensions:
-      - siderolabs/iscsi-tools
+      - siderolabs/drbd
+      - siderolabs/btrfs
       - siderolabs/qemu-guest-agent
       - siderolabs/util-linux-tools

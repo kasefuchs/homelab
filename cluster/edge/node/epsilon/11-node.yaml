@@ -3,3 +3,4 @@ kind: KubeNodeConfig
 labels:
   node.kubernetes.io/exclude-from-external-load-balancers:
     $patch: delete
+  storage.miroir.home-operations.com/class: default

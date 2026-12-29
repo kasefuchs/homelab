@@ -5,3 +5,4 @@ resources:
   - ./coredns
   - ./csi-snapshot
   - ./prometheus
+  - ./snapshot-controller
