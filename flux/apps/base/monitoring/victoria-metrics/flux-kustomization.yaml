@@ -7,6 +7,7 @@ spec:
   path: flux/apps/base/monitoring/victoria-metrics/app
   dependsOn:
     - name: monitoring-namespace
+    - name: prometheus-operator-crd
   wait: true
   prune: true
   timeout: 10m
