@@ -3,5 +3,4 @@ kind: Kustomization
 resources:
   - ../../../../base/cnpg-system/klio/config
   - resources/secret.yaml
-patches:
-  - path: patches/server.yaml
+patches: []

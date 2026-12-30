@@ -21,11 +21,6 @@ spec:
   tier1:
     retention:
       recoveryWindowDays: 7
-  tier2:
-    enableBackup: true
-    enableRecovery: true
-    retention:
-      recoveryWindowDays: 7
   containers:
     - name: klio-plugin
       securityContext:

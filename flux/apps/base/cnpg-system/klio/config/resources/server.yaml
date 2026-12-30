@@ -39,7 +39,7 @@ spec:
             seccompProfile:
               type: RuntimeDefault
   tier1:
-    encryption: &encryption
+    encryption:
       volume:
         secret:
           secretName: klio-secret
@@ -47,11 +47,3 @@ spec:
       identityPath: identity.txt
     compression:
       algorithm: zstd
-  tier2:
-    encryption: *encryption
-    s3:
-      credentialsFile:
-        volume:
-          secret:
-            secretName: klio-secret
-        path: credentials
