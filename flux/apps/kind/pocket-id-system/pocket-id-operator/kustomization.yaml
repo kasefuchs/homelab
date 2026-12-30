@@ -10,3 +10,17 @@ patches:
         name: pocket-id-config
       spec:
         path: flux/apps/kind/pocket-id-system/pocket-id-operator/config
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: pocket-id-config
+    patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: trust-manager-config
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: klio-config

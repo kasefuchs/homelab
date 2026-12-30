@@ -1,0 +1,57 @@
+apiVersion: klio.cnpg.io/v1alpha1
+kind: Server
+metadata:
+  name: klio
+spec:
+  image: ghcr.io/cloudnative-pg/klio:v0.1.2
+  tls:
+    serverIdentity:
+      volume:
+        secret:
+          secretName: klio-server-tls
+      certPath: tls.crt
+      keyPath: tls.key
+    clientCa:
+      volume:
+        configMap:
+          name: klio-client-ca-bundle
+      path: ca.crt
+  storage:
+    pvcTemplate:
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 30Gi
+  template:
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: server
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+  tier1:
+    encryption: &encryption
+      volume:
+        secret:
+          secretName: klio-secret
+      keyPath: encryption-key.age
+      identityPath: identity.txt
+    compression:
+      algorithm: zstd
+  tier2:
+    encryption: *encryption
+    s3:
+      credentialsFile:
+        volume:
+          secret:
+            secretName: klio-secret
+        path: credentials

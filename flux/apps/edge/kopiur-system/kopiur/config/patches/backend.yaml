@@ -1,0 +1,13 @@
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: ClusterRepository
+metadata:
+  name: kopiur
+spec:
+  backend:
+    s3:
+      endpoint: storage.yandexcloud.net
+      region: ru-central1
+      auth:
+        secretRef:
+          name: kopiur-secret
+          namespace: kopiur-system

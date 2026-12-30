@@ -1,0 +1,25 @@
+apiVersion: trust.cert-manager.io/v1alpha1
+kind: Bundle
+metadata:
+  name: klio-server-ca-bundle
+spec:
+  sources:
+    - secret:
+        name: klio-server-ca
+        key: tls.crt
+  target:
+    configMap:
+      key: ca.crt
+---
+apiVersion: trust.cert-manager.io/v1alpha1
+kind: Bundle
+metadata:
+  name: klio-client-ca-bundle
+spec:
+  sources:
+    - secret:
+        name: klio-client-ca
+        key: tls.crt
+  target:
+    configMap:
+      key: ca.crt

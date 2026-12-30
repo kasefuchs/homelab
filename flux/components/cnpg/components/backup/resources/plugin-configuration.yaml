@@ -1,0 +1,38 @@
+apiVersion: klio.cnpg.io/v1alpha1
+kind: PluginConfiguration
+metadata:
+  name: ${NAME}-db-klio
+spec:
+  serverAddress: klio.cnpg-system.svc.cluster.local
+  clusterName: ${NAME}-db
+  mode: standard
+  tls:
+    serverCa:
+      volume:
+        configMap:
+          name: klio-server-ca-bundle
+      path: ca.crt
+    clientIdentity:
+      volume:
+        secret:
+          secretName: ${NAME}-db-klio-client
+      certPath: tls.crt
+      keyPath: tls.key
+  tier1:
+    retention:
+      recoveryWindowDays: 7
+  tier2:
+    enableBackup: true
+    enableRecovery: true
+    retention:
+      recoveryWindowDays: 7
+  containers:
+    - name: klio-plugin
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault

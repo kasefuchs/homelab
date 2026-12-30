@@ -1,0 +1,25 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: klio-operator
+spec:
+  interval: 1h
+  releaseName: klio-operator
+  install:
+    crds: Create
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 2m
+  upgrade:
+    crds: CreateReplace
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 2m
+  chartRef:
+    kind: OCIRepository
+    name: klio-operator
+  values:
+    certmanager:
+      enable: true
+    prometheus:
+      enable: true

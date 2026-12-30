@@ -3,6 +3,8 @@ kind: Kustomization
 resources:
   - ../../../../base/matrix/matrix-media-repo/app
   - resources/secret.yaml
+components:
+  - ../../../../../components/cnpg/components/backup
 patches:
   - path: patches/config.yaml
   - path: patches/route.yaml

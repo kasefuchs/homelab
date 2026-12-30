@@ -33,7 +33,7 @@ services:
     image: adobe/s3mock:5.2.3
     restart: unless-stopped
     environment:
-      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: kopiur
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: kopiur,klio
 volumes:
   dns-data: {}
   registry-proxy-certs: {}

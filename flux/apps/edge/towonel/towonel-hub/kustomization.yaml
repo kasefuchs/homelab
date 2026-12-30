@@ -10,3 +10,17 @@ patches:
         name: towonel-hub-app
       spec:
         path: flux/apps/edge/towonel/towonel-hub/app
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      version: v1
+      kind: Kustomization
+      name: towonel-hub-app
+    patch: |-
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: trust-manager-config
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: klio-config

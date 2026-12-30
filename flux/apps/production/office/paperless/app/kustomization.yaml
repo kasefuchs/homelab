@@ -5,3 +5,4 @@ resources:
   - resources/secret.yaml
 components:
   - ../../../../../components/pvc/components/backup
+  - ../../../../../components/cnpg/components/backup

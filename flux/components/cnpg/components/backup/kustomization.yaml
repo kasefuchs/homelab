@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - resources/certificate.yaml
+  - resources/plugin-configuration.yaml
+  - resources/scheduled-backup.yaml
+patches:
+  - path: patches/cluster.yaml

@@ -6,6 +6,5 @@ spec:
   policyRef:
     name: ${NAME}
   schedule:
-    cron: H 2 * * *
-    jitter: 30m
+    cron: "0 */6 * * *"
     runOnCreate: false

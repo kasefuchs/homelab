@@ -4,6 +4,7 @@ resources:
   - ../../../../base/office/vikunja/app
 components:
   - ../../../../base/office/vikunja/app/components/oidc
+  - ../../../../../components/cnpg/components/backup
 patches:
   - path: patches/oidc.yaml
   - path: patches/route.yaml

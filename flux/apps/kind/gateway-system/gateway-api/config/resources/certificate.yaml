@@ -5,8 +5,8 @@ metadata:
 spec:
   secretName: kind-tls-secret
   issuerRef:
-    kind: ClusterIssuer
-    name: internal
+    kind: Issuer
+    name: gateway-api-tls-ca
   dnsNames:
     - kind.homelab.test
     - "*.kind.homelab.test"

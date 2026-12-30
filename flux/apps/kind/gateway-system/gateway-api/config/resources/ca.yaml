@@ -1,0 +1,16 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: gateway-api-tls-ca
+spec:
+  commonName: gateway-api-tls-ca
+  secretName: gateway-api-tls-ca
+  duration: 2160h
+  renewBefore: 360h
+  isCA: true
+  usages:
+    - cert sign
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: internal

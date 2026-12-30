@@ -4,5 +4,6 @@ resources:
   - ../../../../base/office/vikunja/app
 components:
   - ../../../../base/office/vikunja/app/components/oidc
+  - ../../../../../components/cnpg/components/backup
 patches:
   - path: patches/trust.yaml

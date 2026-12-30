@@ -1,0 +1,16 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ${NAME}-db-klio-client
+spec:
+  secretName: ${NAME}-db-klio-client
+  commonName: ${NAMESPACE}@${NAME}-db
+  duration: 2160h
+  renewBefore: 360h
+  isCA: false
+  usages:
+    - client auth
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: klio-client-ca

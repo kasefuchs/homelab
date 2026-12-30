@@ -1,0 +1,9 @@
+apiVersion: klio.cnpg.io/v1alpha1
+kind: Server
+metadata:
+  name: klio
+spec:
+  tier2:
+    s3:
+      endpoint: https://storage.yandexcloud.net
+      region: ru-central1

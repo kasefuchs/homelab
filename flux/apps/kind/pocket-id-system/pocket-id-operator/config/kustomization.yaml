@@ -4,3 +4,5 @@ resources:
   - ../../../../base/pocket-id-system/pocket-id-operator/config
   - resources/secret.yaml
   - resources/user.yaml
+components:
+  - ../../../../../components/cnpg/components/backup

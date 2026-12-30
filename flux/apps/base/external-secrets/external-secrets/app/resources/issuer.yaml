@@ -1,0 +1,7 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: external-secrets-webhook-ca
+spec:
+  ca:
+    secretName: external-secrets-webhook-ca

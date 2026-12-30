@@ -24,3 +24,7 @@ patches:
         path: /spec/dependsOn/-
         value:
           name: trust-manager-config
+      - op: add
+        path: /spec/dependsOn/-
+        value:
+          name: klio-config

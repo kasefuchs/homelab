@@ -4,5 +4,6 @@ resources:
   - ../../../../base/coding/wakapi/app
 components:
   - ../../../../base/coding/wakapi/app/components/oidc
+  - ../../../../../components/cnpg/components/backup
 patches:
   - path: patches/trust.yaml

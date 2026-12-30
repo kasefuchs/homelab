@@ -6,7 +6,3 @@ resources:
 patches:
   - path: patches/secret.yaml
   - path: patches/backend.yaml
-  - path: patches/schedule.yaml
-    target:
-      group: kopiur.home-operations.com
-      kind: ClusterRepository

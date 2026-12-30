@@ -22,8 +22,8 @@ spec:
         enabled: true
         cert:
           issuerRef:
-            name: internal
-            kind: ClusterIssuer
+            name: external-secrets-webhook-ca
+            kind: Issuer
             group: cert-manager.io
     serviceMonitor:
       enabled: true
